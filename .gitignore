@@ -1,0 +1,8 @@
+node_modules/
+data/
+keys/
+certificates/
+uploads/
+*.log
+.env
+dist/

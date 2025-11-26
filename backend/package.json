@@ -1,0 +1,22 @@
+{
+  "name": "certificate-backend",
+  "version": "1.0.0",
+  "description": "Backend para emitir y verificar certificados digitales",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "generate-keys": "node src/generateKeys.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "multer": "^1.4.5-lts.1",
+    "pdfkit": "^0.13.0",
+    "better-sqlite3": "^9.2.2",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

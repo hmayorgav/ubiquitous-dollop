@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  # Backend - Node.js + Express + SQLite
+  backend:
+    build: ./backend
+    container_name: cert-backend
+    ports:
+      - "3001:3001"
+    volumes:
+      # Persistir base de datos SQLite
+      - sqlite-data:/app/data
+      # Persistir claves criptográficas
+      - keys-data:/app/keys
+      # Persistir certificados PDF generados
+      - certificates-data:/app/certificates
+    environment:
+      - NODE_ENV=production
+      - PORT=3001
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Frontend - React + Nginx
+  frontend:
+    build: 
+      context: ./frontend
+      args:
+        - VITE_API_URL=http://localhost:3001
+    container_name: cert-frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:
+    name: cert-sqlite-data
+  keys-data:
+    name: cert-keys-data
+  certificates-data:
+    name: cert-certificates-data
