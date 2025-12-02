@@ -84,25 +84,17 @@ function VerifyPage() {
         </div>
 
         {mode === 'file' ? (
-          <label className={`file-upload ${file ? 'has-file' : ''}`}>
-            <input 
-              type="file" 
-              accept=".json,.pdf" 
-              onChange={handleFileChange} 
-            />
-            <span className="icon">{file ? '✅' : '📤'}</span>
-            {file ? (
-              <>
+          <div style={{ marginTop: 10 }}>
+            <label style={{ display: 'block', marginBottom: 8, fontWeight: 600 }}>Seleccionar archivo (PDF o JSON)</label>
+            <input type="file" accept=".json,.pdf" onChange={handleFileChange} />
+            {file && (
+              <div style={{ marginTop: 8 }}>
                 <strong>{getFileTypeLabel()} - {file.name}</strong>
-                <p>Archivo listo para verificar</p>
-              </>
-            ) : (
-              <>
-                <strong>Arrastre o haga clic para subir</strong>
-                <p>Archivos soportados: PDF o JSON del certificado</p>
-              </>
+                <p style={{ margin: 6 }}>Archivo listo para verificar</p>
+              </div>
             )}
-          </label>
+            <p style={{ marginTop: 8, color: 'var(--text-muted)' }}>Nota: el selector de archivos reemplaza el recuadro de arrastrar y soltar por estabilidad.</p>
+          </div>
         ) : (
           <div className="form-group" style={{ marginTop: '10px' }}>
             <label>Pegue el contenido JSON del certificado firmado:</label>

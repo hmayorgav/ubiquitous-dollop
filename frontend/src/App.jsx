@@ -2,6 +2,8 @@ import { Routes, Route, Link, useLocation } from 'react-router-dom'
 import EmitPage from './pages/EmitPage'
 import VerifyPage from './pages/VerifyPage'
 import HomePage from './pages/HomePage'
+import PublicKeyPage from './pages/PublicKeyPage'
+import HistoryPage from './pages/HistoryPage'
 
 function App() {
   const location = useLocation()
@@ -42,18 +44,14 @@ function App() {
             <span className="icon">✅</span>
             Verificar Certificado
           </Link>
-          <a href="#" className="sidebar-item">
+          <Link to="/public-key" className={`sidebar-item ${location.pathname === '/public-key' ? 'active' : ''}`}>
             <span className="icon">🔑</span>
             Clave Pública
-          </a>
-          <a href="#" className="sidebar-item">
+          </Link>
+          <Link to="/history" className={`sidebar-item ${location.pathname === '/history' ? 'active' : ''}`}>
             <span className="icon">📋</span>
             Historial
-          </a>
-          <a href="#" className="sidebar-item">
-            <span className="icon">⚙️</span>
-            Configuración
-          </a>
+          </Link>
         </nav>
 
         <main className="main-content">
@@ -61,6 +59,8 @@ function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/emit" element={<EmitPage />} />
             <Route path="/verify" element={<VerifyPage />} />
+            <Route path="/public-key" element={<PublicKeyPage />} />
+            <Route path="/history" element={<HistoryPage />} />
           </Routes>
         </main>
       </div>
